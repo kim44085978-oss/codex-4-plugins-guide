@@ -936,7 +936,7 @@
         <div class="sec-kicker">Коротко о главном перед стартом</div>
         <h2 class="sec-h2">Почему лимиты тают <em>и как ставить без боли</em></h2>
         <p class="sec-desc">
-          С декабря на тарифах Plus, Pro и Business у ChatGPT и Codex один общий запас лимитов. Обычные быстрые чаты в режиме Instant его не тратят, а остаток всегда можно посмотреть в Settings → Usage.
+          С декабря на тарифах Plus, Pro и Business у ChatGPT и Codex общий запас лимитов. Быстрые чаты в режиме Instant его не тратят, а остаток всегда можно посмотреть в Settings → Usage.
         </p>
       </div>
 
@@ -953,7 +953,7 @@
           <div class="info-tag">Способ 2 · Вручную через Терминал</div>
           <h3>Чистые команды по одной строке</h3>
           <p>
-            Если любите всё контролировать сами, переключите карточку на вкладку <strong>«Терминал»</strong>. Сначала проверьте версию Codex (нужна <strong>0.122 или новее</strong>). Начинать проще всего с <strong>Agent Skills</strong> и <strong>Ponytail</strong>: они ставятся за 30 секунд.
+            Если любите всё контролировать сами, переключите карточку на вкладку <strong>«Команды для Терминала»</strong>. Сначала проверьте версию Codex (нужна <strong>0.122 или новее</strong>). Начинать проще всего с <strong>Agent Skills</strong> и <strong>Ponytail</strong>: они ставятся за 30 секунд.
           </p>
         </div>
       </div>
@@ -981,7 +981,7 @@
       <div class="footer-card">
         <h2>Больше рабочих связок с ИИ <em>без айтишного шума</em></h2>
         <p>
-          Все новые находки, разборы лимитов, живые промпты и инструменты для блога я публикую в Telegram-канале. Подписывайтесь, чтобы забирать рабочие схемы первыми.
+          Все новые находки, разборы лимитов, живые промпты и инструменты для блога я публикую в Telegram-канале. Подписывайтесь, чтобы забирать проверенные схемы первыми.
         </p>
         <div class="footer-btns">
           <a class="btn-gold-pill" href="https://t.me/stashaai" target="_blank" rel="noopener">Перейти в Telegram @stashaai ↗</a>
@@ -1030,13 +1030,11 @@
         ],
         chatPrompt: 'Помоги мне установить плагин OmniRoute по официальной инструкции https://github.com/cheaper-inference/OmniRoute. Сначала проверь мою версию Node.js (нужна 22.22.2+ или 24/25/26) и убедись, что ставится версия OmniRoute 3.8.56 или новее. Объясняй каждый шаг простыми словами и спрашивай разрешения перед каждой командой.',
         termCode: `npm install -g omniroute
-omniroute
-
-# В новом окне Терминала (подставьте свой ключ из раздела API Keys):
-export OMNIROUTE_API_KEY="ваш_ключ_из_OmniRoute"
+omniroute`,
+        termCode2: `export OMNIROUTE_API_KEY="ваш_ключ_из_OmniRoute"
 omniroute configure codex`,
         check: 'Получилось, если Codex, запущенный строкой codex --profile название, ответил на ваше сообщение.',
-        warn: '<strong>Важно по безопасности:</strong> ставьте версию 3.8.56 или новее (в ранних версиях до 3.8.52 была критическая уязвимость, её закрыли). Сразу задайте свой пароль, не открывайте программу в интернет и не отправляйте клиентские пароли или личные базы через сторонние бесплатные сервисы. Больше 100 млн бесплатных токенов в месяц набирается, если подключить несколько бесплатных провайдеров.'
+        warn: '<strong>Важно по безопасности:</strong> ставьте версию 3.8.56 или новее (в ранних версиях до 3.8.52 была критическая уязвимость, её закрыли). Сразу задайте свой пароль, не открывайте программу в интернет и не отправляйте клиентские пароли или личные базы через сторонние сервисы. Больше 100 млн бесплатных токенов в месяц набирается, если подключить несколько таких провайдеров.'
       },
       {
         id: 'plugin-2',
@@ -1080,7 +1078,7 @@ codex plugin add agent-skills@agent-skills`,
         id: 'plugin-4',
         badge: 'Плагин 04 · Меньше лишнего кода и проверок',
         title: 'Ponytail: учит Codex писать коротко и по делу',
-        lead: 'Останавливает нейросеть от лишних переписываний и раздутого кода. По замерам автора на Claude Code кода выходило примерно вдвое меньше (до 53% меньше кода и до 45% меньше токенов), при этом тесты остаются на месте.',
+        lead: 'Останавливает нейросеть от лишних переписываний и раздутого кода. По замерам автора на Claude Code объём кода выходил примерно вдвое меньше (до 53% меньше строк и до 45% меньше токенов), при этом тесты остаются на месте.',
         repoUrl: 'https://github.com/DietrichGebert/ponytail',
         repoLabel: 'GitHub: DietrichGebert/ponytail ↗',
         req: 'Ставится напрямую в Codex + включение в /hooks',
@@ -1117,8 +1115,8 @@ codex plugin add ponytail@ponytail`,
       renderCards();
     };
 
-    window.copyBlock = function(idx, btn) {
-      const el = document.getElementById('prCode_' + idx);
+    window.copyBlock = function(elId, btn) {
+      const el = document.getElementById(elId);
       if (!el) return;
       const txt = el.textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1183,11 +1181,19 @@ codex plugin add ponytail@ponytail`,
             </div>
             <div class="prompt-box">
               <div class="prompt-top">
-                <span class="prompt-lbl">${codeLabel}</span>
-                <button type="button" class="btn-copy" onclick="copyBlock(${idx}, this)">Скопировать</button>
+                <span class="prompt-lbl">${activeMode === 'term' && c.termCode2 ? 'Окно 1 · установка и запуск (не закрывайте это окно)' : codeLabel}</span>
+                <button type="button" class="btn-copy" onclick="copyBlock('prCode_${idx}', this)">Скопировать</button>
               </div>
               <pre class="prompt-code" id="prCode_${idx}"></pre>
             </div>
+            ${activeMode === 'term' && c.termCode2 ? `
+            <div class="prompt-box" style="margin-top: 10px;">
+              <div class="prompt-top">
+                <span class="prompt-lbl">Окно 2 · новое окно Терминала (подставьте свой ключ из API Keys)</span>
+                <button type="button" class="btn-copy" onclick="copyBlock('prCode2_${idx}', this)">Скопировать шаг 2</button>
+              </div>
+              <pre class="prompt-code" id="prCode2_${idx}"></pre>
+            </div>` : ''}
             <div class="check-note">✦ ${c.check}</div>
             ${c.warn ? `<div class="warn-note">${c.warn}</div>` : ''}
           </article>
@@ -1198,6 +1204,8 @@ codex plugin add ponytail@ponytail`,
         const activeMode = modeState[c.id] || 'chat';
         const el = document.getElementById('prCode_' + idx);
         if (el) el.textContent = activeMode === 'chat' ? c.chatPrompt : c.termCode;
+        const el2 = document.getElementById('prCode2_' + idx);
+        if (el2 && c.termCode2) el2.textContent = c.termCode2;
       });
     }
 
